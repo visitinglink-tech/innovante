@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { ALBUMS } from "../data";
 
-export default function AlbumPage() {
+function AlbumContent() {
   const { album: slug } = useParams<{ album: string }>();
   const [selected, setSelected] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -68,5 +68,13 @@ export default function AlbumPage() {
         )}
       </dialog>
     </main>
+  );
+}
+
+export default function AlbumPage() {
+  return (
+    <Suspense fallback={<main className="mx-auto w-[94%] py-10 lg:w-4/5" />}>
+      <AlbumContent />
+    </Suspense>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { ReactNode } from "react";
+import { ReactNode, Suspense } from "react";
 import Navbar from "@/sections/Navbar";
 import BookAppointment from "@/sections/BookAppointment";
 import Banner from "@/sections/Banner";
@@ -28,7 +28,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body suppressHydrationWarning>
-        <Navbar />
+        <Suspense
+          fallback={<header className="h-[72px] bg-[#f3f6f7] shadow-sm" />}
+        >
+          <Navbar />
+        </Suspense>
         <BookAppointment />
         <Banner />
         {children}
