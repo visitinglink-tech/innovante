@@ -11,6 +11,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Innovante Laminates",
   description: "Laminates for kitchens, wardrobes and furniture in Gurugram.",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export const viewport: Viewport = {
