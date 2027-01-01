@@ -7,7 +7,7 @@ import Magnetic from "../components/Magnetic";
 const font = Encode_Sans({ subsets: ["latin"] });
 
 const STORE = {
-  brand: "Innovante",
+  brand: "Bringing statement to life",
   address: "No 9A, Basai Road, Gurugram - 122001",
   landmark: "Near Neelkanth Chowk",
   phone: "+918037996355",
@@ -82,7 +82,7 @@ const inputClass =
   "h-12 w-full rounded-md border border-transparent bg-white px-4 text-sm text-neutral-800 shadow-[0_1px_8px_rgba(0,0,0,0.05)] outline-none focus:border-[#162435] aria-[invalid=true]:border-[#162435]";
 
 const roundButton =
-  "h-11 rounded-full bg-white text-[#162435] transition-colors hover:bg-[#162435] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "h-11 rounded-full bg-white text-[#162435] transition-colors hover:bg-[#c49a5a] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const formatDate = (iso: string) => iso.split("-").reverse().join("/");
@@ -356,68 +356,8 @@ export default function BookAppointment() {
       id="book-appointment"
       className={`${font.className} mx-auto w-[94%] py-6 lg:w-4/5`}
     >
-      <div className="grid gap-6 lg:min-h-[45vh] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <aside className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-md bg-[#162435] p-6 text-white">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[url('/assets/wood-rings.webp')] bg-cover bg-center opacity-20 mix-blend-luminosity"
-          />
-          <div className="relative z-10">
-            <h2 className="text-3xl font-bold text-white">{STORE.brand}</h2>
-            {isOpen !== null && (
-              <p className="mt-3 flex items-center gap-3 text-sm">
-                <Icon path={ICONS.clock} />
-                {isOpen
-                  ? `Open now, till ${formatHour(STORE.closes)}`
-                  : `Closed right now. We're open Mon to Sat, ${formatHour(STORE.opens)} to ${formatHour(STORE.closes)}`}
-              </p>
-            )}
-            <address className="mt-3 flex gap-3 text-sm not-italic leading-relaxed">
-              <Icon path={ICONS.home} />
-              <span>
-                {STORE.address}
-                <br />
-                {STORE.landmark}
-              </span>
-            </address>
-          </div>
-
-          <div className="relative z-10 flex flex-wrap gap-3">
-            {CONTACTS.map((contact) => (
-              <Magnetic key={contact.label}>
-                <a
-                  href={contact.href}
-                  target={contact.newTab ? "_blank" : undefined}
-                  rel={contact.newTab ? "noreferrer" : undefined}
-                  className={`${roundButton} grid w-11 place-items-center`}
-                  aria-label={contact.label}
-                  title={contact.label}
-                >
-                  <span data-magnet>
-                    <Icon path={contact.icon} />
-                  </span>
-                </a>
-              </Magnetic>
-            ))}
-            <Magnetic>
-              <a
-                href={MAP_URL}
-                target="_blank"
-                rel="noreferrer"
-                className={`${roundButton} flex items-center px-5 text-sm`}
-              >
-                <span data-magnet>
-                  <span className="flex items-center gap-2">
-                    <Icon path={ICONS.directions} />
-                    Directions
-                  </span>
-                </span>
-              </a>
-            </Magnetic>
-          </div>
-        </aside>
-
-        <div className="flex flex-col justify-center rounded-md bg-[#f3f6f7] px-6 py-6 lg:px-12">
+      <div className="grid gap-6 lg:min-h-[45vh] lg:grid-cols-[minmax(0,3fr)_minmax(0,2.2fr)]">
+        <div className="flex flex-col justify-center rounded-md bg-[#f3f6f7] px-6 py-6 lg:px-8">
           <h3 className="text-center text-xl font-bold uppercase text-neutral-700">
             Book a free consultation
           </h3>
@@ -513,7 +453,7 @@ export default function BookAppointment() {
                 </p>
               )}
 
-              <div className="mt-4 flex h-12 items-center justify-end">
+              <div className="mt-4 md:mt-6 flex h-12 items-center justify-start">
                 <Magnetic
                   className={`w-full transition-all duration-500 motion-reduce:transition-none ${sending ? "sm:w-3/4" : "sm:w-1/2"}`}
                 >
@@ -557,6 +497,82 @@ export default function BookAppointment() {
             </form>
           )}
         </div>
+
+        <aside className="relative flex min-h-[360px] flex-col justify-between gap-8 overflow-hidden rounded-md bg-[#162435] py-8 px-8 text-white md:min-h-[420px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[url('/assets/wood-rings.jpeg')] bg-cover bg-center opacity-20 mix-blend-luminosity"
+          />
+
+          <div className="relative z-10 flex items-start justify-between gap-4">
+            <h2 className="text-3xl font-semibold tracking-[0.01em] leading-[1.1] text-white md:text-4xl">
+              Bringing
+              <br />
+              <span className="text-[#c49a5a]">Statement</span>
+              <br />
+              to life
+            </h2>
+
+            <Magnetic>
+              <a
+                href={MAP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={`${roundButton} flex shrink-0 items-center px-5 text-sm`}
+              >
+                <span data-magnet>
+                  <span className="flex items-center gap-1.5">
+                    <Icon path={ICONS.directions} />
+                    Directions
+                  </span>
+                </span>
+              </a>
+            </Magnetic>
+          </div>
+
+          <div className="relative z-10 flex items-end justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-2 text-sm leading-relaxed">
+              {isOpen !== null && (
+                <p className="flex items-start gap-2">
+                  <Icon path={ICONS.clock} />
+                  <span>
+                    {isOpen
+                      ? `Open now, till ${formatHour(STORE.closes)}`
+                      : `Closed, opens ${formatHour(STORE.opens)} (Mon to Sat)`}
+                  </span>
+                </p>
+              )}
+
+              <address className="flex items-start gap-2 not-italic">
+                <Icon path={ICONS.home} />
+                <span>
+                  {STORE.address}
+                  <br />
+                  {STORE.landmark}
+                </span>
+              </address>
+            </div>
+
+            <div className="flex shrink-0 gap-3">
+              {CONTACTS.map((contact) => (
+                <Magnetic key={contact.label}>
+                  <a
+                    href={contact.href}
+                    target={contact.newTab ? "_blank" : undefined}
+                    rel={contact.newTab ? "noreferrer" : undefined}
+                    className={`${roundButton} grid h-11 w-11 place-items-center`}
+                    aria-label={contact.label}
+                    title={contact.label}
+                  >
+                    <span data-magnet>
+                      <Icon path={contact.icon} />
+                    </span>
+                  </a>
+                </Magnetic>
+              ))}
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );

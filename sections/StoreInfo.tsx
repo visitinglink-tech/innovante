@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import QRCode from "qrcode";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { DM_Sans } from "next/font/google";
 import {
   ArrowUpRight,
@@ -18,6 +17,7 @@ import Magnetic from "../components/Magnetic";
 
 const font = DM_Sans({ subsets: ["latin"] });
 
+const QR_IMAGE = "/assets/qr.jpeg";
 const STORE_NAME = "Chawla Plywood Traders";
 const ADDRESS =
   "No. 9A, Basai Road, Near Neelkanth Chowk, Gurugram, Haryana 122001";
@@ -42,14 +42,7 @@ const cardClass =
   "rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm";
 
 export default function StoreInfo() {
-  const [qrImage, setQrImage] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    QRCode.toDataURL(SITE_URL, { width: 800, margin: 0 })
-      .then(setQrImage)
-      .catch(() => setQrImage(""));
-  }, []);
 
   const openQr = () => dialogRef.current?.showModal();
   const closeQr = () => dialogRef.current?.close();
@@ -83,7 +76,7 @@ export default function StoreInfo() {
     const image = page.document.createElement("img");
     image.style.cssText = "display:block;width:320px;margin:80px auto";
     image.onload = () => page.print();
-    image.src = qrImage;
+    image.src = window.location.origin + QR_IMAGE;
 
     page.document.title = `${STORE_NAME} QR`;
     page.document.body.appendChild(image);
@@ -94,13 +87,13 @@ export default function StoreInfo() {
       aria-label="Store information"
       className={`${font.className} mx-auto w-[94%] py-10 text-sm text-neutral-600 lg:w-4/5`}
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold text-[#162435] lg:text-3xl">
+      <div className="mb-6 flex flex-wrap items-center justify-center md:justify-between gap-4">
+        <h1 className="text-3xl font-bold text-[#162435] lg:text-3xl">
           Contact Us
         </h1>
 
         <Magnetic>
-          <a href={BOOKING_URL} className={solidButton}>
+          <a href={BOOKING_URL} className={`${solidButton} max-md:hidden`}>
             <span data-magnet>
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
                 <CalendarCheck size={18} className="shrink-0" />
@@ -191,17 +184,14 @@ export default function StoreInfo() {
           <button
             type="button"
             onClick={openQr}
-            disabled={!qrImage}
             aria-label="Enlarge QR code"
             className="relative mt-4 block h-44 w-44 cursor-zoom-in"
           >
-            {qrImage && (
-              <img
-                src={qrImage}
-                alt="QR code for the store page"
-                className="h-full w-full"
-              />
-            )}
+            <img
+              src={QR_IMAGE}
+              alt="QR code for the store page"
+              className="h-full w-full object-contain"
+            />
             <Maximize2
               size={16}
               className="absolute -bottom-3 -right-4 text-[#162435]"
@@ -209,22 +199,18 @@ export default function StoreInfo() {
           </button>
 
           <div className="mt-5 flex w-full justify-center gap-6 border-t border-neutral-200 pt-4">
-            {qrImage && (
-              <>
-                <a
-                  href={qrImage}
-                  download="chawla-plywood-qr.png"
-                  className={textLink}
-                >
-                  <Download size={16} />
-                  Download QR
-                </a>
-                <button type="button" onClick={printQr} className={textLink}>
-                  Print PDF
-                  <Printer size={16} />
-                </button>
-              </>
-            )}
+            <a
+              href={QR_IMAGE}
+              download="chawla-plywood-qr.jpeg"
+              className={textLink}
+            >
+              <Download size={16} />
+              Download QR
+            </a>
+            <button type="button" onClick={printQr} className={textLink}>
+              Print PDF
+              <Printer size={16} />
+            </button>
           </div>
         </div>
       </div>
@@ -236,13 +222,11 @@ export default function StoreInfo() {
         className="m-auto rounded-2xl p-0 backdrop:bg-black/70"
       >
         <div className="p-7 text-center">
-          {qrImage && (
-            <img
-              src={qrImage}
-              alt="Enlarged QR code"
-              className="mb-6 aspect-square w-[min(75vw,60vh,420px)]"
-            />
-          )}
+          <img
+            src={QR_IMAGE}
+            alt="Enlarged QR code"
+            className="mb-6 aspect-square w-[min(75vw,60vh,420px)] object-contain"
+          />
           <button type="button" onClick={closeQr} className={solidButton}>
             Close
           </button>

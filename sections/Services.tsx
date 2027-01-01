@@ -108,7 +108,7 @@ export default function Services() {
           {SERVICES.map((service) => (
             <li
               key={service.title}
-              className="group flex min-h-[220px] shrink-0 basis-[88%] snap-start flex-col rounded-md bg-[#f3f6f7] p-7 transition-colors duration-300 hover:bg-[#162435] md:basis-[calc((100%-20px)/2)] xl:basis-[calc((100%-40px)/3)]"
+              className="group flex min-h-[220px] shrink-0 basis-full snap-start flex-col rounded-md bg-[#f3f6f7] p-7 transition-colors duration-300 hover:bg-[#162435] md:basis-[calc((100%-20px)/2)] xl:basis-[calc((100%-40px)/3)]"
             >
               <h3 className="text-xl font-bold text-neutral-800 group-hover:text-white">
                 {service.title}

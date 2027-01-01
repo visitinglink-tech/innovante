@@ -82,18 +82,18 @@ export default function MapPage() {
 
   return (
     <main
-      className={`${font.className} mx-auto w-[90%] max-w-[1650px] py-8 pt-16 md:w-[80%] text-[#162435]`}
+      className={`${font.className} mx-auto w-[90%] max-w-[1650px] py-8 pt-16 text-[#162435] md:w-[80%]`}
     >
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold lg:text-[40px]">Store Location</h1>
+        <h1 className="text-2xl font-bold lg:text-[40px]">Store Location</h1>
 
         <a
           href={MAPS_LINK}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-3 text-lg font-semibold text-[#162435] hover:underline"
+          className="flex items-center gap-2 text-base font-semibold text-[#162435] hover:underline lg:gap-3 lg:text-lg"
         >
-          <Navigation size={20} />
+          <Navigation className="h-4 w-4 lg:h-5 lg:w-5" />
           Get Directions
         </a>
       </div>
@@ -124,19 +124,21 @@ export default function MapPage() {
           )}
         </div>
 
-        <div className="flex flex-col items-start justify-center px-6 py-8 lg:px-11">
-          <h2 className="text-[28px] font-bold leading-tight">{STORE_NAME}</h2>
+        <div className="flex flex-col items-start justify-center px-5 py-6 lg:px-11 lg:py-8">
+          <h2 className="text-[22px] font-bold leading-tight lg:text-[28px]">
+            {STORE_NAME}
+          </h2>
 
-          <p className="mt-6 max-w-[600px] text-[19px] leading-[30px] text-[#666]">
+          <p className="mt-4 max-w-[600px] text-base leading-7 text-[#666] lg:mt-6 lg:text-[19px] lg:leading-[30px]">
             {ADDRESS}
           </p>
 
-          <p className="mt-5 flex items-center gap-3 text-[19px] text-[#666]">
-            <Clock size={20} className="shrink-0" />
+          <p className="mt-4 flex items-center gap-3 text-base text-[#666] lg:mt-5 lg:text-[19px]">
+            <Clock className="h-[18px] w-[18px] shrink-0 lg:h-5 lg:w-5" />
             Mon – Sat · 10:00 AM – 8:00 PM
           </p>
 
-          <p className="mt-6 text-[19px] text-[#666]">
+          <p className="mt-4 text-base text-[#666] lg:mt-6 lg:text-[19px]">
             Free on-site parking · Cash, cards & online payments
           </p>
 
@@ -144,9 +146,9 @@ export default function MapPage() {
             href={MAPS_LINK}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 flex h-[55px] items-center gap-3 rounded-xl border border-[#162435] px-6 text-[19px] font-semibold text-[#162435] transition-colors hover:bg-[#162435] hover:text-white"
+            className="mt-5 flex h-12 items-center gap-3 rounded-xl border border-[#162435] px-5 text-base font-semibold text-[#162435] transition-colors hover:bg-[#162435] hover:text-white lg:mt-6 lg:h-[55px] lg:px-6 lg:text-[19px]"
           >
-            <Navigation size={20} />
+            <Navigation className="h-[18px] w-[18px] lg:h-5 lg:w-5" />
             Get Directions
           </a>
         </div>

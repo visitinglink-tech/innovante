@@ -6,22 +6,22 @@ const MAP_URL =
 const CONSULT_URL = "#consultation";
 
 const linkClass =
-  "flex flex-col items-center gap-1 text-xs font-semibold text-neutral-800";
+  "flex flex-col items-center gap-1 text-[13px] font-semibold tracking-tight text-neutral-800";
 
 export default function MobileBottomBar() {
   return (
     <>
       <div
         aria-hidden
-        className="h-[calc(68px+env(safe-area-inset-bottom))] md:hidden"
+        className="h-[calc(77px+env(safe-area-inset-bottom))] md:hidden"
       />
 
       <nav
         aria-label="Quick actions"
-        className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 border-t border-neutral-200 bg-white px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 md:hidden"
+        className="font-manrope fixed inset-x-0 bottom-0 z-50 flex items-center justify-between gap-3 border-t border-neutral-200 bg-white px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 md:hidden"
       >
         <a href={`tel:${PHONE}`} className={`${linkClass} px-4`}>
-          <LuPhone className="h-5 w-5 text-[#162435]" aria-hidden />
+          <LuPhone className="h-[22px] w-[22px] text-[#162435]" aria-hidden />
           Call
         </a>
 
@@ -31,13 +31,16 @@ export default function MobileBottomBar() {
           rel="noreferrer"
           className={linkClass}
         >
-          <LuNavigation className="h-5 w-5 text-[#162435]" aria-hidden />
+          <LuNavigation
+            className="h-[22px] w-[22px] text-[#162435]"
+            aria-hidden
+          />
           Directions
         </a>
 
         <a
           href={CONSULT_URL}
-          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#162435] text-sm font-bold text-white active:bg-[#162435]/90"
+          className="flex h-14 items-center justify-center gap-2 rounded-full bg-[#162435] px-12 text-base font-bold tracking-wide text-white active:bg-[#162435]/90"
         >
           <LuCalendarCheck className="h-5 w-5" aria-hidden />
           Consultation

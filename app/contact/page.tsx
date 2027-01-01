@@ -1,8 +1,7 @@
 "use client";
 
-import QRCode from "qrcode";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { Encode_Sans } from "next/font/google";
 import {
   ArrowUpRight,
@@ -14,6 +13,8 @@ import {
 } from "lucide-react";
 
 const font = Encode_Sans({ subsets: ["latin"] });
+
+const QR_IMAGE = "/assets/qr.jpeg";
 
 const STORE = {
   name: "Innovante Laminates",
@@ -41,14 +42,7 @@ const linkClass =
   "flex w-fit items-center gap-3 font-semibold text-[#162435] hover:underline";
 
 export default function ContactPage() {
-  const [qrImage, setQrImage] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    QRCode.toDataURL(STORE.website, { width: 800, margin: 2 })
-      .then(setQrImage)
-      .catch(() => setQrImage(""));
-  }, []);
 
   const printQr = () => {
     const page = window.open("", "_blank");
@@ -60,7 +54,7 @@ export default function ContactPage() {
     const image = page.document.createElement("img");
     image.width = 360;
     image.onload = () => page.print();
-    image.src = qrImage;
+    image.src = window.location.origin + QR_IMAGE;
 
     page.document.body.style.cssText =
       "text-align:center;font-family:sans-serif";
@@ -69,35 +63,28 @@ export default function ContactPage() {
 
   return (
     <main
-      className={`${font.className} mx-auto w-[94%] py-10 text-neutral-600 lg:w-4/5`}
+      className={`${font.className} mx-auto flex w-[94%] flex-col py-10 text-sm text-neutral-600 sm:text-base md:grid md:grid-cols-[1fr_auto] lg:w-4/5`}
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-4xl font-bold text-neutral-900">Contact Us</h1>
-        <Link
-          href="/#book-appointment"
-          className="flex items-center gap-2 rounded-xl bg-[#162435] px-6 py-3 font-bold text-white transition-colors hover:bg-[#162435]/90"
-        >
-          <CalendarCheck size={20} />
-          Book a Consultation
-        </Link>
-      </div>
+      <h1 className="mb-6 text-2xl font-bold text-neutral-900 md:col-start-1 md:row-start-1 md:self-center md:text-4xl">
+        Contact Us
+      </h1>
 
-      <div className="grid gap-6 lg:grid-cols-[6fr_5fr]">
-        <div className={`${cardClass} flex flex-col justify-center p-6 sm:p-9`}>
-          <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl">
+      <div className="grid gap-6 md:col-span-2 md:row-start-2 lg:grid-cols-[6fr_5fr]">
+        <div className={`${cardClass} flex flex-col justify-center p-5 sm:p-9`}>
+          <h2 className="text-xl font-bold text-neutral-900 sm:text-3xl">
             {STORE.name}
           </h2>
-          <address className="mt-5 not-italic leading-relaxed">
+          <address className="mt-4 not-italic leading-relaxed sm:mt-5">
             {STORE.address}
           </address>
 
-          <div className="mt-5 space-y-5 break-all">
+          <div className="mt-5 space-y-4 break-all sm:space-y-5">
             <a href={`tel:${STORE.phone}`} className={linkClass}>
-              <Phone size={20} className="shrink-0" />
+              <Phone size={18} className="shrink-0" />
               {STORE.phoneText}
             </a>
             <a href={`mailto:${STORE.email}`} className={linkClass}>
-              <Mail size={20} className="shrink-0" />
+              <Mail size={18} className="shrink-0" />
               {STORE.email}
             </a>
             <a
@@ -106,7 +93,7 @@ export default function ContactPage() {
               rel="noreferrer"
               className={linkClass}
             >
-              <ArrowUpRight size={20} className="shrink-0" />
+              <ArrowUpRight size={18} className="shrink-0" />
               Official store page
             </a>
           </div>
@@ -114,15 +101,15 @@ export default function ContactPage() {
           <a
             href={`data:text/vcard;charset=utf-8,${encodeURIComponent(VCARD)}`}
             download="innovante.vcf"
-            className="mt-6 flex w-fit items-center gap-3 rounded-xl bg-neutral-900 px-6 py-4 font-bold text-white transition-colors hover:bg-neutral-700"
+            className="mt-6 flex w-fit items-center gap-3 rounded-xl bg-neutral-900 px-5 py-3 font-bold text-white transition-colors hover:bg-neutral-700 sm:px-6 sm:py-4"
           >
-            <Download size={20} />
+            <Download size={18} />
             Save Contact
           </a>
         </div>
 
-        <div className={`${cardClass} p-6 text-center sm:p-9`}>
-          <h2 className="text-2xl font-bold text-neutral-900 sm:text-3xl">
+        <div className={`${cardClass} p-5 text-center sm:p-9`}>
+          <h2 className="text-xl font-bold text-neutral-900 sm:text-3xl">
             Scan to connect
           </h2>
           <p className="mt-3">Open the store listing on your phone.</p>
@@ -130,44 +117,44 @@ export default function ContactPage() {
           <button
             type="button"
             onClick={() => dialogRef.current?.showModal()}
-            disabled={!qrImage}
             aria-label="Enlarge QR code"
-            className="relative mx-auto mt-4 block h-60 w-60"
+            className="relative mx-auto mt-4 block h-52 w-52 sm:h-60 sm:w-60"
           >
-            {qrImage && (
-              <img
-                src={qrImage}
-                alt="Website QR code"
-                className="h-full w-full"
-              />
-            )}
+            <img
+              src={QR_IMAGE}
+              alt="Website QR code"
+              className="h-full w-full object-contain"
+            />
             <Maximize2
-              size={20}
+              size={18}
               className="absolute -right-4 -bottom-1 text-neutral-900"
             />
           </button>
 
           <div className="mt-6 flex flex-wrap justify-center gap-6 border-t border-neutral-200 pt-5">
             <a
-              href={qrImage || undefined}
-              download="innovante-qr.png"
+              href={QR_IMAGE}
+              download="innovante-qr.jpeg"
               className={linkClass}
             >
-              <Download size={20} />
+              <Download size={18} />
               Download QR
             </a>
-            <button
-              type="button"
-              onClick={printQr}
-              disabled={!qrImage}
-              className={linkClass}
-            >
+            <button type="button" onClick={printQr} className={linkClass}>
               Print PDF
-              <Download size={20} />
+              <Download size={18} />
             </button>
           </div>
         </div>
       </div>
+
+      <Link
+        href="/#book-appointment"
+        className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-[#162435] px-6 py-3 font-bold text-white transition-colors hover:bg-[#162435]/90 md:col-start-2 md:row-start-1 md:mt-0 md:mb-6"
+      >
+        <CalendarCheck size={18} />
+        Book a Consultation
+      </Link>
 
       <dialog
         ref={dialogRef}
@@ -175,13 +162,11 @@ export default function ContactPage() {
         aria-label="QR code"
         className="m-auto p-4 backdrop:bg-black/70"
       >
-        {qrImage && (
-          <img
-            src={qrImage}
-            alt="Enlarged QR code"
-            className="w-[min(80vw,420px)]"
-          />
-        )}
+        <img
+          src={QR_IMAGE}
+          alt="Enlarged QR code"
+          className="w-[min(80vw,420px)]"
+        />
       </dialog>
     </main>
   );
