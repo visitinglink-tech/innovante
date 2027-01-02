@@ -80,7 +80,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Main"
-        className="mx-auto flex w-[94%] items-center justify-between lg:w-4/5"
+        className="mx-auto flex w-[95%] items-center justify-between md:w-[90%] xl:w-[80%]"
       >
         <Link
           href="/"

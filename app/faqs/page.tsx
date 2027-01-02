@@ -66,9 +66,9 @@ export default function FaqPage() {
   };
 
   return (
-    <main className={`${font.className} mx-auto w-[94%] max-w-3xl py-12`}>
+    <main className={`${font.className} mx-auto w-[95%] py-12 md:w-[90%] xl:w-[80%]`}>
       <div className="text-center">
-        <h1 className="text-3xl font-extrabold uppercase text-neutral-600">
+        <h1 className=" text-2xl md:text-3xl font-bold uppercase text-neutral-600">
           Frequently asked questions
         </h1>
         <p className="mt-2 text-sm text-neutral-500">

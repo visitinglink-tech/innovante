@@ -85,7 +85,7 @@ export default function StoreInfo() {
   return (
     <section
       aria-label="Store information"
-      className={`${font.className} mx-auto w-[94%] py-10 text-sm text-neutral-600 lg:w-4/5`}
+      className={`${font.className} mx-auto w-[92%] py-10 text-sm text-neutral-600 md:w-[90%] xl:w-[80%]`}
     >
       <div className="mb-6 flex flex-wrap items-center justify-center md:justify-between gap-4">
         <h1 className="text-3xl font-bold text-[#162435] lg:text-3xl">

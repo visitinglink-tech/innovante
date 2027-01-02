@@ -13,7 +13,7 @@ export default function Banner() {
   const [active, setActive] = useState(0);
 
   return (
-    <div className="relative mx-auto w-[90%] overflow-hidden rounded-md md:w-[80%] md:rounded-lg">
+    <div className="relative mx-auto w-[92%] md:w-[90%] xl:w-[80%] overflow-hidden rounded-md  md:rounded-lg">
       <style>{`@keyframes slideProgress { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
 
       <div

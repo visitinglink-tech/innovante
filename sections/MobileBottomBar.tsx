@@ -40,7 +40,7 @@ export default function MobileBottomBar() {
 
         <a
           href={CONSULT_URL}
-          className="flex h-14 items-center justify-center gap-2 rounded-full bg-[#162435] px-12 text-base font-bold tracking-wide text-white active:bg-[#162435]/90"
+          className="flex h-14 items-center justify-center gap-2 rounded-full bg-[#162435] px-10 md:px-12 text-base font-bold tracking-wide text-white active:bg-[#162435]/90"
         >
           <LuCalendarCheck className="h-5 w-5" aria-hidden />
           Consultation

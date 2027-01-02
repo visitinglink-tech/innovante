@@ -34,11 +34,11 @@ export default function SocialTimelinePage() {
   return (
     <main
       id="reels"
-      className={`${font.className} mx-auto w-full max-w-[90%] md:max-w-[80%] py-10`}
+      className={`${font.className} mx-auto w-[95%] py-10 md:w-[90%] xl:w-[80%]`}
     >
       <style>{shimmerCss}</style>
 
-      <h1 className="mb-8 text-center text-3xl font-extrabold uppercase text-neutral-600">
+      <h1 className="mb-8 text-center text-2xl md:text-3xl font-bold uppercase text-neutral-600">
         Social timeline
       </h1>
 

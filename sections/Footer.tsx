@@ -94,7 +94,7 @@ export default function Footer() {
   return (
     <footer className={font.className}>
       <div className="bg-[#f3f6f7] pb-6 pt-2">
-        <div className="mx-auto w-[90%] lg:w-[80%]">
+        <div className="mx-auto w-[92%] md:w-[90%] xl:w-[80%]">
           <TextList title="Categories" items={CATEGORIES} />
           <TextList title="Tags" items={TAGS} />
 

@@ -286,10 +286,10 @@ export default function SocialTimeline() {
     >
       <style>{shimmerCss}</style>
 
-      <div className="mx-auto w-full sm:max-w-[80%]">
+      <div className="mx-auto w-[92%] md:w-[90%] xl:w-[80%]">
         <h2
           id="social-title"
-          className="mb-8 text-center text-3xl font-extrabold uppercase text-neutral-600"
+          className="mb-8 text-center text-2xl md:text-3xl font-semibold font-bold uppercase text-neutral-600"
         >
           Social timeline
         </h2>

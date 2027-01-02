@@ -82,7 +82,7 @@ export default function MapPage() {
 
   return (
     <main
-      className={`${font.className} mx-auto w-[90%] max-w-[1650px] py-8 pt-16 text-[#162435] md:w-[80%]`}
+      className={`${font.className} mx-auto w-[95%] py-8 pt-16 text-[#162435] md:w-[90%] xl:w-[80%]`}
     >
       <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold lg:text-[40px]">Store Location</h1>

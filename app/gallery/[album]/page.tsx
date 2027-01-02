@@ -19,7 +19,7 @@ function AlbumContent() {
   };
 
   return (
-    <main className="mx-auto w-[94%] py-10 lg:w-4/5">
+    <main className="mx-auto w-[95%] py-10 md:w-[90%] xl:w-[80%]">
       <Link href="/gallery" className="text-sm font-bold text-[#162435]">
         ← Back to gallery
       </Link>
@@ -73,7 +73,7 @@ function AlbumContent() {
 
 export default function AlbumPage() {
   return (
-    <Suspense fallback={<main className="mx-auto w-[94%] py-10 lg:w-4/5" />}>
+    <Suspense fallback={<main className="mx-auto w-[95%] py-10 md:w-[90%] xl:w-[80%]" />}>
       <AlbumContent />
     </Suspense>
   );

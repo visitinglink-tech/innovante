@@ -520,13 +520,10 @@ export default function GallerySection() {
   return (
     <section
       id="gallery"
-      className={`${font.className} mx-auto w-[94%] py-10 lg:w-4/5`}
+      className={`${font.className} mx-auto w-[95%] py-10 md:w-[90%] xl:w-[80%]`}
     >
       <style>{shimmerCss}</style>
       <div className="mb-5">
-        <p className="mb-2 text-sm font-semibold text-[#162435]">
-          Merino Insignia
-        </p>
         <h2 className="text-2xl leading-tight font-semibold tracking-tight md:text-[32px]">
           Gallery
         </h2>

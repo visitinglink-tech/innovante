@@ -63,7 +63,7 @@ export default function ContactPage() {
 
   return (
     <main
-      className={`${font.className} mx-auto flex w-[94%] flex-col py-10 text-sm text-neutral-600 sm:text-base md:grid md:grid-cols-[1fr_auto] lg:w-4/5`}
+      className={`${font.className} mx-auto flex w-[95%] flex-col py-10 text-sm text-neutral-600 sm:text-base md:grid md:w-[90%] md:grid-cols-[1fr_auto] xl:w-[80%]`}
     >
       <h1 className="mb-6 text-2xl font-bold text-neutral-900 md:col-start-1 md:row-start-1 md:self-center md:text-4xl">
         Contact Us

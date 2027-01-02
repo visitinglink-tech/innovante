@@ -354,7 +354,7 @@ export default function BookAppointment() {
   return (
     <section
       id="book-appointment"
-      className={`${font.className} mx-auto w-[94%] py-6 lg:w-4/5`}
+      className={`${font.className} mx-auto w-[92%] py-6 md:w-[90%] xl:w-[80%]`}
     >
       <div className="grid gap-6 lg:min-h-[45vh] lg:grid-cols-[minmax(0,3fr)_minmax(0,2.2fr)]">
         <div className="flex flex-col justify-center rounded-md bg-[#f3f6f7] px-6 py-6 lg:px-8">
@@ -498,7 +498,7 @@ export default function BookAppointment() {
           )}
         </div>
 
-        <aside className="relative flex min-h-[360px] flex-col justify-between gap-8 overflow-hidden rounded-md bg-[#162435] py-8 px-8 text-white md:min-h-[420px]">
+        <aside className="relative flex min-h-[360px] flex-col justify-between gap-8 overflow-hidden rounded-md bg-[#162435] xl:py-8 py-6 px-4 xl:px-8 text-white md:min-h-[420px]">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[url('/assets/wood-rings.jpeg')] bg-cover bg-center opacity-20 mix-blend-luminosity"
@@ -531,7 +531,7 @@ export default function BookAppointment() {
           </div>
 
           <div className="relative z-10 flex items-end justify-between gap-4">
-            <div className="flex min-w-0 flex-col gap-2 text-sm leading-relaxed">
+            <div className="flex min-w-0 flex-col gap-2 text-xs xl:text-sm leading-relaxed">
               {isOpen !== null && (
                 <p className="flex items-start gap-2">
                   <Icon path={ICONS.clock} />
@@ -553,7 +553,7 @@ export default function BookAppointment() {
               </address>
             </div>
 
-            <div className="flex shrink-0 gap-3">
+            <div className="flex shrink-0 gap-2 xl:gap-3">
               {CONTACTS.map((contact) => (
                 <Magnetic key={contact.label}>
                   <a

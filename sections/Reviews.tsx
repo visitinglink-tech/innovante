@@ -37,9 +37,9 @@ export default function Reviews() {
   return (
     <section
       id="reviews"
-      className={`${font.className} mx-auto w-[94%] py-12 lg:w-[72%]`}
+      className={`${font.className} mx-auto w-[92%] py-12 md:w-[90%] xl:w-[80%]`}
     >
-      <h2 className="mb-8 text-center text-2xl md:text-3xl font-extrabold uppercase text-neutral-600">
+      <h2 className="mb-8 text-center text-2xl md:text-3xl font-semibold font-extrabold uppercase text-neutral-600">
         Nearby Innovante Laminates dealers
       </h2>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

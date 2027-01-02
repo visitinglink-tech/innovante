@@ -105,9 +105,9 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className={`${font.className} mx-auto w-[94%] py-16 lg:w-4/5`}
+      className={`${font.className} mx-auto w-[92%] py-16 md:w-[90%] xl:w-[80%]`}
     >
-      <h2 className="mb-6 text-center text-3xl font-extrabold uppercase text-neutral-600">
+      <h2 className="mb-6 text-center text-2xl md:text-3xl font-semibold md:font-bold uppercase text-neutral-600">
         About Innovante Laminates
       </h2>
 

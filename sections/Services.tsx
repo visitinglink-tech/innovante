@@ -77,16 +77,16 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className={`${font.className} mx-auto w-[94%] py-12 lg:w-[88%]`}
+      className={`${font.className} mx-auto w-[92%] py-12 md:w-[90%] xl:w-[80%]`}
     >
       <div className="mb-8 text-center">
         <h2
           id="services-title"
-          className="text-3xl font-extrabold uppercase text-neutral-600"
+          className="text-2xl md:text-3xl font-semibold md:font-bold uppercase text-neutral-600"
         >
           Our services
         </h2>
-        <p className="mt-2 text-neutral-500">Finishing materials supplier</p>
+        <p className="md:mt-2 text-neutral-500">Finishing materials supplier</p>
       </div>
 
       <div className="flex items-center gap-3">

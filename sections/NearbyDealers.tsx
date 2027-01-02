@@ -29,7 +29,7 @@ export default function NearbyDealers() {
     <section
       id="dealers"
       aria-labelledby="dealers-title"
-      className={`${font.className} mx-auto w-[94%] py-12 text-center text-neutral-600 lg:w-[72%]`}
+      className={`${font.className} mx-auto w-[92%] py-12 text-center text-neutral-600 md:w-[90%] xl:w-[80%]`}
     >
       <h2 id="dealers-title" className="mb-8 text-3xl font-extrabold uppercase">
         Nearby Innovante Laminates dealers
